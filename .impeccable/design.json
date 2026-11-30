@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:00:00+00:00",
+  "title": "Design System: MealSnapss",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Google Blue", "tonalRamp": ["#041e49", "#062e6f", "#0842a0", "#0b57d0", "#1b6ef3", "#4c8df6", "#a8c7fa", "#d3e3fd"] },
+      "on-primary": { "role": "primary", "displayName": "White On Blue" },
+      "primary-container": { "role": "primary", "displayName": "Light Blue Container" },
+      "on-primary-container": { "role": "primary", "displayName": "Dark Navy Text" },
+      "secondary-container": { "role": "secondary", "displayName": "Light Sky Container", "tonalRamp": ["#001d35", "#003355", "#004a77", "#00639b", "#047db7", "#3998d3", "#7fcfff", "#c2e7ff"] },
+      "on-secondary-container": { "role": "secondary", "displayName": "Dark Sky Text" },
+      "error": { "role": "tertiary", "displayName": "Error Red", "tonalRamp": ["#410e0b", "#601410", "#8c1d18", "#b3261e", "#dc362e", "#e46962", "#f2b8b5", "#f9dedc"] },
+      "error-container": { "role": "tertiary", "displayName": "Light Red Container" },
+      "on-error-container": { "role": "tertiary", "displayName": "Dark Red Text" },
+      "warning-container": { "role": "tertiary", "displayName": "Amber Container", "tonalRamp": ["#261a00", "#3f2e00", "#5b4300", "#785900", "#977100", "#b78a00", "#f5c33b", "#ffdf99"] },
+      "on-warning-container": { "role": "tertiary", "displayName": "Dark Brown Text" },
+      "success": { "role": "tertiary", "displayName": "Green", "tonalRamp": ["#072711", "#0a3818", "#0f5223", "#146c2e", "#198639", "#37be5f", "#6dd58c", "#c4eed0"] },
+      "success-container": { "role": "tertiary", "displayName": "Light Green Container" },
+      "on-success-container": { "role": "tertiary", "displayName": "Dark Green Text" },
+      "background": { "role": "neutral", "displayName": "Cool Grey Background" },
+      "surface": { "role": "neutral", "displayName": "White" },
+      "surface-low": { "role": "neutral", "displayName": "Pale Grey Surface" },
+      "surface-high": { "role": "neutral", "displayName": "Light Grey Surface" },
+      "on-surface": { "role": "neutral", "displayName": "Near Black", "tonalRamp": ["#1f1f1f", "#303030", "#474747", "#5e5e5e", "#757575", "#8f8f8f", "#c7c7c7", "#e3e3e3"] },
+      "on-surface-variant": { "role": "neutral", "displayName": "Dark Grey", "tonalRamp": ["#191d1c", "#2d312f", "#444746", "#5c5f5e", "#747775", "#8e918f", "#c4c7c5", "#e1e3e1"] },
+      "outline": { "role": "neutral", "displayName": "Mid Grey" },
+      "outline-variant": { "role": "neutral", "displayName": "Light Grey Outline" },
+      "inverse-surface": { "role": "neutral", "displayName": "Charcoal" },
+      "viewer-black": { "role": "neutral", "displayName": "Black" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Sign-in wordmark and the winner announcement." },
+      "headline": { "displayName": "Headline", "purpose": "Page title at the top of each tab screen; the verdict heading uses 1.5rem at the same weight." },
+      "headline-small": { "displayName": "Headline Small", "purpose": "Bottom sheet and judge card headings." },
+      "title-large": { "displayName": "Title Large", "purpose": "Detail screen top bar title, empty-state headings, invite card heading, map header." },
+      "title": { "displayName": "Title", "purpose": "The chart readout value. Headings inside cards use the Body size at weight 500." },
+      "body": { "displayName": "Body", "purpose": "Default text and field values." },
+      "body-small": { "displayName": "Body Small", "purpose": "Secondary lines, meta lines, list subtitles, error and success messages." },
+      "label": { "displayName": "Label", "purpose": "Group labels, field labels, chips and small buttons. Standard buttons use the same size." },
+      "label-small": { "displayName": "Label Small", "purpose": "Navigation bar labels and status pills." }
+    },
+    "shadows": [
+      { "name": "elevation-1", "value": "0 1px 2px rgb(0 0 0 / 0.08), 0 1px 3px 1px rgb(0 0 0 / 0.04)", "purpose": "Labels and the replace button on photos, the map header, and a filled button on hover." },
+      { "name": "elevation-3", "value": "0 4px 8px 3px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.14)", "purpose": "The FAB, the live banner, the judge card and map popups." },
+      { "name": "navigation-bar-edge", "value": "0 -1px 0 #c4c7c5", "purpose": "1px line along the top of the navigation bar." },
+      { "name": "scrim", "value": "rgb(0 0 0 / 0.32)", "purpose": "Background behind the bottom sheet." },
+      { "name": "focus-outline", "value": "outline: 2px solid #0b57d0; outline-offset: 2px", "purpose": "Focus indicator for every focusable element." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Material standard curve for state changes, page transitions, the chart line draw and the winner circle." },
+      { "name": "page-transition", "value": "0.24s ease-standard fade; detail screens also slide in 48px from the right", "purpose": "Changing screens." },
+      { "name": "spring-indicator", "value": "spring stiffness 500, damping 38", "purpose": "Navigation indicator and segmented control fill sliding between options." },
+      { "name": "spring-row", "value": "spring stiffness 500, damping 40", "purpose": "List item snapping open or closed over the delete action." },
+      { "name": "spring-banner", "value": "spring stiffness 420, damping 34", "purpose": "Live banner entering from 24px below." },
+      { "name": "spring-viewer", "value": "spring stiffness 380, damping 38", "purpose": "Photos sliding sideways in the full-screen viewer; the judge card uses stiffness 380, damping 34." },
+      { "name": "spring-sheet", "value": "spring stiffness 360, damping 32", "purpose": "Bottom sheet rising from below." },
+      { "name": "chart-draw", "value": "0.7s ease-standard", "purpose": "Chart line drawing in." },
+      { "name": "winner-reveal", "value": "clip-path circle 0% to 150% over 0.7s ease-standard; avatar spring stiffness 260, damping 16 at 0.35s; text at 0.5s and 0.6s; confetti at 0.42s in #4285f4, #ea4335, #fbbc04, #34a853", "purpose": "Winner screen. Confetti is skipped under reduced motion." },
+      { "name": "press", "value": "scale 0.94 to 0.97 while pressed", "purpose": "Press feedback on buttons, the FAB and navigation items." },
+      { "name": "reduced-motion", "value": "MotionConfig reducedMotion=user; spinner and location pulse slow to 3s", "purpose": "Respecting the device's reduced motion setting." }
+    ],
+    "breakpoints": [
+      { "name": "content-max", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "The single main action of a view.",
+      "html": "<button class=\"ds-btn ds-btn-filled\">Show the judge</button> <button class=\"ds-btn ds-btn-filled\" disabled>Show the judge</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid var(--outline); border-radius: 999px; background: none; color: var(--primary); font-family: var(--font); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease); } .ds-btn:hover:not(:disabled) { background-color: rgb(11 87 208 / 0.08); } .ds-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; } .ds-btn:active { scale: 0.97; } .ds-btn-filled { border-color: transparent; background: var(--primary); color: var(--on-primary); } .ds-btn-filled:hover:not(:disabled) { background: var(--primary); box-shadow: var(--elevation-1); } .ds-btn:disabled { border-color: rgb(31 31 31 / 0.12); background: rgb(31 31 31 / 0.12); color: rgb(31 31 31 / 0.38); cursor: not-allowed; }"
+    },
+    {
+      "name": "Tonal, Outlined and Text Buttons",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary actions: tonal for weight, outlined by default, text for low emphasis.",
+      "html": "<button class=\"ds-btn ds-btn-tonal\">Add friend</button> <button class=\"ds-btn\">Cancel</button> <button class=\"ds-text-btn\">Skip</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 1px solid var(--outline); border-radius: 999px; background: none; color: var(--primary); font-family: var(--font); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s var(--ease); } .ds-btn:hover { background-color: rgb(11 87 208 / 0.08); } .ds-btn:focus-visible, .ds-text-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; } .ds-btn-tonal { border-color: transparent; background: var(--secondary-container); color: var(--on-secondary-container); } .ds-btn-tonal:hover { background: var(--secondary-container); } .ds-text-btn { padding: 12px 0; border: 0; background: none; color: var(--primary); font-family: var(--font); font-weight: 500; cursor: pointer; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Confirms deleting a match in a bottom sheet.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; font-family: var(--font); font-size: 0.875rem; font-weight: 500; cursor: pointer; } .ds-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; } .ds-btn-danger { background: var(--error); color: #fff; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Outlined Material text field with the label above.",
+      "html": "<label class=\"ds-field\">Restaurant<input class=\"ds-input\" placeholder=\"Restaurant name\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: var(--font); font-size: 0.875rem; font-weight: 500; color: var(--on-surface-variant); } .ds-input { width: 100%; height: 56px; padding: 0 16px; border: 1px solid var(--outline); border-radius: 12px; background: var(--surface); color: var(--on-surface); font: 400 1rem var(--font); } .ds-input::placeholder { color: var(--on-surface-variant); opacity: 1; } .ds-input:focus { border-color: var(--primary); outline: 1px solid var(--primary); outline-offset: -2px; }"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Friend filter on Stats; the selected chip fills with the Light Sky Container.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All friends</button><button class=\"ds-chip\" aria-pressed=\"false\">Sam</button><button class=\"ds-chip\" aria-pressed=\"false\">Ana</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border: 1px solid var(--outline); border-radius: 8px; background: none; color: var(--on-surface-variant); font-family: var(--font); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s var(--ease); } .ds-chip[aria-pressed=\"true\"] { border-color: transparent; background: var(--secondary-container); color: var(--on-secondary-container); } .ds-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Match List",
+      "kind": "card",
+      "refersTo": "list-row",
+      "description": "Two-line list items in a white 24px container, with food thumbnails, status pills and TWD amounts.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-thumb\"></span><span class=\"ds-main\"><strong>Fu Hang Soy Milk</strong><span class=\"ds-sub\">vs Sam · Nov 29</span></span><span class=\"ds-end\"><span class=\"ds-pill ds-challenge\">Challenge</span></span></li><li class=\"ds-row\"><span class=\"ds-thumb\"></span><span class=\"ds-main\"><strong>Din Tai Fung Xinyi</strong><span class=\"ds-sub\">vs Sam · Nov 21</span></span><span class=\"ds-end\"><span class=\"ds-pill ds-billdue\">Bill due</span></span></li><li class=\"ds-row\"><span class=\"ds-thumb\"></span><span class=\"ds-main\"><strong>Ichiran Taipei</strong><span class=\"ds-sub\">vs Ana · Nov 15</span></span><span class=\"ds-end\"><span class=\"ds-pill ds-won\">Won</span><span class=\"ds-amt\">NT$980</span></span></li><li class=\"ds-row\"><span class=\"ds-thumb\"></span><span class=\"ds-main\"><strong>Raohe Night Market</strong><span class=\"ds-sub\">vs Sam · Nov 9</span></span><span class=\"ds-end\"><span class=\"ds-pill ds-tie\">Tie</span></span></li></ul>",
+      "css": ".ds-rows { display: grid; overflow: hidden; margin: 0; padding: 0; border-radius: 24px; background: var(--surface); list-style: none; font-family: var(--font); color: var(--on-surface); } .ds-row { display: flex; align-items: center; gap: 16px; min-height: 80px; padding: 12px 16px; } .ds-row + .ds-row { border-top: 1px solid var(--surface-high); } .ds-thumb { flex: none; width: 56px; height: 56px; border-radius: 12px; background: var(--surface-high); } .ds-main { display: grid; flex: 1; min-width: 0; } .ds-main strong { font-weight: 500; } .ds-sub { font-size: 0.875rem; color: var(--on-surface-variant); } .ds-end { display: grid; justify-items: end; gap: 4px; } .ds-amt { font-size: 0.8125rem; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; } .ds-pill { padding: 2px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 500; } .ds-won { background: var(--primary-container); color: var(--on-primary-container); } .ds-tie { background: var(--surface-high); color: var(--on-surface-variant); } .ds-challenge { background: var(--warning-container); color: var(--on-warning-container); } .ds-billdue { background: var(--error); color: #fff; }"
+    },
+    {
+      "name": "Stat Tiles",
+      "kind": "custom",
+      "refersTo": "stat-tile",
+      "description": "Three white tiles with 16px corners; ahead values in Google Blue, behind values in Error Red.",
+      "html": "<div class=\"ds-tiles\"><div class=\"ds-tile\"><span class=\"ds-value\">4</span><span class=\"ds-label\">Wins</span></div><div class=\"ds-tile\"><span class=\"ds-value\">2</span><span class=\"ds-label\">Losses</span></div><div class=\"ds-tile\"><span class=\"ds-value ds-ahead\">+NT$1,240</span><span class=\"ds-label\">Net</span></div></div>",
+      "css": ".ds-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-family: var(--font); } .ds-tile { display: grid; gap: 2px; min-width: 0; padding: 16px; border-radius: 16px; background: var(--surface); } .ds-value { overflow: hidden; font-size: 1.5rem; font-weight: 400; line-height: 1.2; color: var(--on-surface); text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; } .ds-ahead { color: var(--primary); } .ds-label { font-size: 0.8125rem; color: var(--on-surface-variant); }"
+    },
+    {
+      "name": "Navigation Bar and FAB",
+      "kind": "nav",
+      "refersTo": "navigation-bar",
+      "description": "Material navigation bar with a pill indicator on the active destination and an extended FAB above it.",
+      "html": "<div class=\"ds-dock\"><a class=\"ds-fab\" href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z\"/></svg>Challenge</a></div><nav class=\"ds-navbar\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><span class=\"ds-tab-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z\"/></svg></span>Matches</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z\"/></svg></span>Stats</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z\"/></svg></span>Map</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z\"/></svg></span>Friends</a></nav>",
+      "css": ".ds-dock { display: flex; justify-content: flex-end; padding: 0 16px 16px; } .ds-fab { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; background: var(--primary-container); box-shadow: var(--elevation-3); color: var(--on-primary-container); font-family: var(--font); font-weight: 500; text-decoration: none; } .ds-fab:active { scale: 0.94; } .ds-navbar { display: grid; grid-template-columns: repeat(4, 1fr); height: 80px; background: var(--surface-low); box-shadow: 0 -1px 0 var(--outline-variant); font-family: var(--font); } .ds-tab { display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--on-surface-variant); font-size: 0.75rem; font-weight: 500; text-decoration: none; } .ds-tab-icon { display: grid; place-items: center; width: 64px; height: 32px; border-radius: 999px; } .ds-tab[aria-current=\"page\"] { color: var(--on-surface); } .ds-tab[aria-current=\"page\"] .ds-tab-icon { background: var(--secondary-container); color: var(--on-secondary-container); } .ds-tab:focus-visible, .ds-fab:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }"
+    },
+    {
+      "name": "Verdict Card",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Result card on a finished match, filled with the result container colour.",
+      "html": "<div class=\"ds-verdict ds-v-loss\"><h2>Sam won</h2><p>You pay the bill.</p><p class=\"ds-record\">Record: you 2, Sam 2, 1 tie</p></div>",
+      "css": ".ds-verdict { display: grid; gap: 2px; padding: 20px 24px; border-radius: 24px; font-family: var(--font); } .ds-verdict h2 { margin: 0; font-size: 1.5rem; font-weight: 400; line-height: 1.2; } .ds-verdict p { margin: 0; } .ds-record { margin-top: 8px !important; font-size: 0.875rem; opacity: 0.8; } .ds-v-loss { background: var(--error-container); color: var(--on-error-container); }"
+    },
+    {
+      "name": "Judge Card",
+      "kind": "custom",
+      "refersTo": "judge-card",
+      "description": "Bilingual card over the black full-screen viewer, in English and Traditional Chinese.",
+      "html": "<div class=\"ds-viewer\"><div class=\"ds-judge\"><h2>You're the judge<span lang=\"zh-Hant\">你是評審</span></h2><p>Swipe left and right to compare the two meals, then pick the one that looks better.<span lang=\"zh-Hant\">左右滑動比較兩道餐點，然後選出看起來比較好吃的那一道。</span></p><button class=\"ds-btn-filled\">Start · 開始</button></div></div>",
+      "css": ".ds-viewer { display: grid; align-items: end; min-height: 420px; padding: 16px; background: #000; } .ds-judge { display: grid; gap: 12px; max-width: 480px; padding: 24px; border-radius: 28px; background: var(--surface); box-shadow: var(--elevation-3); color: var(--on-surface); font-family: var(--font); } .ds-judge h2 { margin: 0; font-size: 1.5rem; font-weight: 400; line-height: 1.2; } .ds-judge p { margin: 0; color: var(--on-surface-variant); } .ds-judge [lang=\"zh-Hant\"] { display: block; margin-top: 4px; color: var(--on-surface-variant); font-size: 0.9em; } .ds-btn-filled { min-height: 48px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: 500 0.875rem var(--font); cursor: pointer; } .ds-btn-filled:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Google Material 3, light",
+    "overview": "MealSnapss follows Google's Material 3 conventions in a light theme only, so it looks and behaves like Gmail, Google Photos and Google Maps. The background is a cool grey (#f0f4f9). Content sits in white containers with 24px corners and no shadow. Every piece of text is set in Google Sans Flex, self-hosted, at regular (400) and medium (500) weights. There are no decorative shapes or illustrations. The meal photos are the only imagery.\n\nColour has fixed meanings. Google Blue is the primary colour and also stands for a win or for being ahead. Material Error Red stands for a loss or for being behind. Neutral greys stand for a tie. Containers in each colour family (light blue, light red, light grey) carry the same meanings at lower emphasis in status chips and on the verdict card.\n\nThe app is phone-first. The content column is at most 560px wide with 16px side margins. List items are 80px tall, text fields are 56px and buttons are 48px. A Material navigation bar sits at the bottom above the phone's own navigation, with a floating action button above it on the right. The judging viewer is a black full-screen view, so the photo is the only thing on screen.",
+    "keyCharacteristics": [
+      "Cool Grey Background (#f0f4f9) with white containers (24px corners) and no shadows on resting content.",
+      "Google Blue for wins and \"ahead\", Error Red for losses and \"behind\", neutral greys for ties.",
+      "Google Sans Flex only, at weights 400 and 500.",
+      "Material corner sizes: 24px containers, 28px sheets and dialogs, 16px tiles and FAB, 12px fields and thumbnails, 8px chips and status pills, full pills for buttons.",
+      "Filled, tonal, outlined and text buttons, with one filled button per view.",
+      "Motion from the `motion` library on the Material standard curve, `cubic-bezier(0.2, 0, 0, 1)`, plus springs for sliding indicators and sheets."
+    ],
+    "rules": [
+      { "name": "The Result Colour Rule", "body": "Google Blue means a win or being ahead. Error Red means a loss or being behind. Neutral greys mean a tie. This holds in status pills, verdict cards, stat values, the form strip, bars, chart lines and map markers.", "section": "colors" },
+      { "name": "The Chart Side Rule", "body": "A chart line and the area under it take the colour of the side of zero they are on: Google Blue above zero and Error Red below, with the area at 12% opacity. The zero line is a dashed Mid Grey line (3px dash, 4px gap).", "section": "colors" },
+      { "name": "The Status Colour Rule", "body": "An incoming challenge uses the Amber Container. A live match uses the Light Green Container. A bill that the player still owes uses filled Error Red with white text, which makes it the strongest status in the list.", "section": "colors" },
+      { "name": "The Two Weights Rule", "body": "Text uses only regular (400) and medium (500). Hierarchy comes from size and colour.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Money amounts, stat values, scores and number fields use tabular figures so columns of numbers line up.", "section": "typography" },
+      { "name": "The Bilingual Judge Rule", "body": "Every heading, instruction and button label shown to the judge is written in English followed by Traditional Chinese. The Chinese text is marked `lang=\"zh-Hant\"`, shown on its own line at 0.9em in Dark Grey, and button labels join the two with a middle dot (\"Start · 開始\").", "section": "typography" },
+      { "name": "The Flat Content Rule", "body": "Containers, list items, tiles and fields have no shadow. A shadow means the element floats above the page.", "section": "elevation" },
+      { "name": "The One Filled Button Rule", "body": "Each view has at most one filled primary button. Other actions are tonal, outlined or text buttons.", "section": "components" },
+      { "name": "The Disabled Treatment Rule", "body": "A disabled button always uses the on-surface 12% container and 38% text, whatever its variant. Opacity alone is never used to show a disabled button.", "section": "components" }
+    ],
+    "dos": [
+      "**Do** use Google Blue (#0b57d0) for wins and being ahead, Error Red (#b3261e) for losses and being behind, and neutral greys for ties, everywhere results are shown.",
+      "**Do** colour each part of a chart line and its area by the side of zero it is on.",
+      "**Do** use the Amber Container for an incoming challenge and filled Error Red for \"Bill due\".",
+      "**Do** put content in white containers with 24px corners on the Cool Grey Background (#f0f4f9), without shadows.",
+      "**Do** use the Material corner sizes: 24px containers, 28px sheets and dialogs, 16px tiles and FAB, 12px fields and thumbnails, 8px chips and status pills, full pills for buttons.",
+      "**Do** keep one filled primary button per view and make other actions tonal, outlined or text.",
+      "**Do** use the on-surface 12% background and 38% text for every disabled button.",
+      "**Do** set all text in Google Sans Flex at 400 or 500, with tabular figures for numbers.",
+      "**Do** write judge-facing text in English followed by Traditional Chinese marked `lang=\"zh-Hant\"`.",
+      "**Do** use the standard curve `cubic-bezier(0.2, 0, 0, 1)` and the springs listed above for new motion, and respect reduced motion."
+    ],
+    "donts": [
+      "**Don't** use Google Blue or Error Red to mean the opposite result, or use them for decoration.",
+      "**Don't** use weights other than 400 and 500.",
+      "**Don't** add a dark theme; the app is light only.",
+      "**Don't** add decorative shapes or illustrations; the meal photos are the only imagery.",
+      "**Don't** put shadows on resting containers, list items, tiles or fields.",
+      "**Don't** show a disabled button by lowering its opacity."
+    ]
+  }
+}
