@@ -118,7 +118,7 @@ export default function Matches() {
           <ol className="rules">
             <li>You and a friend each photograph your own meal.</li>
             <li>Someone else picks the better-looking photo.</li>
-            <li>The loser pays and enters the bill. A tie doesn't count.</li>
+            <li>The loser pays for both meals and enters the bill. A tie doesn't count.</li>
           </ol>
           {friends.length ? (
             <p className="muted">Tap Challenge next time you eat out with a friend.</p>

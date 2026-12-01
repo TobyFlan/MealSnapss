@@ -54,13 +54,13 @@ function Wins({ rounds, me, friend, rivals, people }) {
         <p className="muted">
           {run.who === 'me'
             ? `You've won the last ${counted(run.count)} against ${people[friend]?.name ?? 'them'}.`
-            : `${people[friend]?.name ?? 'They'} has won the last ${counted(run.count)}.`}
+            : `${people[friend]?.name ?? 'Your friend'} has won the last ${counted(run.count)}.`}
         </p>
       )}
 
       {plates.length > 0 && (
         <section className="card">
-          <h2>Your best-looking plates</h2>
+          <h2>Your winning meals</h2>
           <ul className="plates">
             {plates.map((r) => (
               <li key={r.id}>

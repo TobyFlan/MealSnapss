@@ -259,14 +259,14 @@ export default function NewChallenge({ friendId }) {
               )}
               {query.trim().length > 1 && (
                 <button className="link-btn" onClick={() => pick({ id: null, name: query.trim(), detail: '' })}>
-                  Can’t find it? Use “{query.trim()}” as typed
+                  Can't find it? Use “{query.trim()}” as typed
                 </button>
               )}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {place && spot.state === 'failed' && <p className="muted">Without your location, this match won’t get a pin on the Map tab.</p>}
+        {place && spot.state === 'failed' && <p className="muted">Without your location, this match won't get a pin on the Map tab.</p>}
       </section>
 
       {error && (

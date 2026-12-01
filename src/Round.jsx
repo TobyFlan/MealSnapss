@@ -389,7 +389,7 @@ export default function Round({ id }) {
 
             {live && ready && (
               <button className="link-btn center quiet" onClick={() => setConfirmTie(true)}>
-                The judge can't decide? Call it a tie
+                Call it a tie if the judge can't decide
               </button>
             )}
 
@@ -525,7 +525,7 @@ export default function Round({ id }) {
       <ConfirmSheet
         open={handoff}
         title={`Hand the phone to ${oppName}`}
-        body={`${oppName}, tap Accept to start the match. Someone else picks the better-looking photo, and the loser pays for both meals.`}
+        body={`${oppName}, accept below to start the match. Someone else picks the better-looking photo, and the loser pays for both meals.`}
         cancel="Not now"
         confirm={`I'm ${oppName}, accept`}
         busyLabel="Starting…"
