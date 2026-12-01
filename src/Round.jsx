@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { supabase } from './supabase'
 import { useData } from './data'
-import { day, deleteRound, friendly, mapsUrl, money, recordText, shrink, sides, tally, toTwd, twdRates, userError } from './lib'
+import { day, deleteRound, friendly, mapsUrl, money, recordText, shrink, sides, streak, tally, toTwd, twdRates, userError } from './lib'
+import { useMealColor } from './color'
 import Avatar from './Avatar'
 import Icon from './Icon'
 import ConfirmSheet from './Sheet'
 import Viewer from './Viewer'
 
 // The currencies you're likely to need; "More…" opens the full list.
+const counted = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n)
+
 const common = ['TWD', 'JPY', 'KRW', 'HKD', 'SGD', 'THB', 'USD', 'EUR', 'GBP']
 const everyCurrency = [...new Set([...common, ...(Intl.supportedValuesOf?.('currency') ?? [])])]
 
@@ -108,13 +111,13 @@ function Bill({ round, intro, onSaved }) {
   )
 }
 
-function Photo({ side, person, mine, live, uploading, onUpload, onOpen }) {
+function Photo({ side, person, mine, live, uploading, onUpload, onOpen, layoutId }) {
   const name = person?.name ?? 'Friend'
   return (
     <motion.figure className={`slot${!live && !side.won ? ' lost' : ''}`} layout>
       {side.url ? (
         <button className="slot-photo" onClick={onOpen} aria-label={`Open ${mine ? 'your' : `${name}'s`} photo full screen`}>
-          <img src={side.url} alt="" />
+          <motion.img layoutId={layoutId} src={side.url} alt="" />
         </button>
       ) : (
         <div className="slot-empty">{!mine && <p className="muted">Waiting for {name}'s photo</p>}</div>
@@ -148,6 +151,20 @@ export default function Round({ id }) {
   const [billOpen, setBillOpen] = useState(false)
   const [handoff, setHandoff] = useState(false)
   const [accepting, setAccepting] = useState(false)
+
+  const palette = useMealColor(round ? sides(round, me).find((s) => s.won)?.url : null)
+  useEffect(() => {
+    if (!palette) return
+    const meta = document.querySelector('meta[name="theme-color"]')
+    const before = meta?.content
+    // Through the token, so the page and the fade behind the pinned button both take the tint.
+    document.documentElement.style.setProperty('--background', palette.tint)
+    meta?.setAttribute('content', palette.tint)
+    return () => {
+      document.documentElement.style.removeProperty('--background')
+      if (before) meta?.setAttribute('content', before)
+    }
+  }, [palette])
 
   // The pinned "Enter the bill" button steps aside once the bill form itself is on screen.
   const billFormShown = !!round && sides(round, me)[1].won && round.bill_amount == null
@@ -225,6 +242,9 @@ export default function Round({ id }) {
   const paid = round.bill_amount != null
   const bill = paid && `${money(round.bill_amount, round.bill_currency)}${round.bill_currency !== 'TWD' && round.bill_twd != null ? ` (≈ ${money(round.bill_twd)})` : ''}`
   const payer = winner && (winner === mine ? oppName : 'You')
+  const run = streak(rounds, me, theirs.id)
+  // The same photo Matches uses as the row thumbnail, so it can grow into place.
+  const thumbUrl = winner?.url ?? mine.url ?? theirs.url
   const undoneBy = round.undone_by && (round.undone_by === me ? 'You' : (people[round.undone_by]?.name ?? 'Your friend'))
   // The judge starts on a random photo, so the challenger's isn't always first.
   const judge = () => setViewing({ start: Math.round(Math.random()), judging: true })
@@ -278,6 +298,13 @@ export default function Round({ id }) {
             ) : (
               <>
                 <h2>{oppName} challenged you</h2>
+                {run?.count >= 2 && (
+                  <p className="muted">
+                    {run.who === 'them'
+                      ? `You've lost the last ${counted(run.count)} to ${oppName}.`
+                      : `You've beaten ${oppName} the last ${counted(run.count)} times.`}
+                  </p>
+                )}
                 <ol className="rules">
                   <li>You each photograph your own meal.</li>
                   <li>Someone else picks the better-looking photo.</li>
@@ -291,16 +318,54 @@ export default function Round({ id }) {
             {!live && (
               <section className={`verdict ${winner ? (winner === mine ? 'v-win' : 'v-loss') : 'v-tie'}`}>
                 <h2>{winner ? (winner === mine ? 'You won' : `${oppName} won`) : "It's a tie"}</h2>
-                <p className="num">
-                  {!winner ? "This match doesn't count." : paid ? `${payer} paid ${bill}.` : winner === mine ? `${oppName} pays the bill.` : 'You pay the bill.'}
-                </p>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.p
+                    key={paid ? 'paid' : 'due'}
+                    className={`num verdict-line${paid && winner ? ' receipt' : ''}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    {paid && winner && (
+                      <motion.span
+                        className="settled"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.15, type: 'spring', stiffness: 420, damping: 18 }}
+                        aria-hidden="true"
+                      >
+                        <Icon name="check" size={14} />
+                      </motion.span>
+                    )}
+                    {!winner ? (
+                      "This match doesn't count."
+                    ) : paid ? (
+                      <>
+                        {payer} paid <strong>{bill}</strong>
+                      </>
+                    ) : winner === mine ? (
+                      `${oppName} pays the bill.`
+                    ) : (
+                      'You pay the bill.'
+                    )}
+                  </motion.p>
+                </AnimatePresence>
+                {winner === mine && record.wins === 1 && <p>This is your first win against {oppName}.</p>}
+                {winner && run?.count >= 2 && !(winner === mine && record.wins === 1) && (
+                  <p>
+                    {run.who === 'me'
+                      ? `You've now won ${counted(run.count)} in a row against ${oppName}.`
+                      : `${oppName} has now won ${counted(run.count)} in a row.`}
+                  </p>
+                )}
                 <p className="verdict-record num">
                   Your record with {oppName}: {recordText(record)}
                 </p>
               </section>
             )}
 
-            <div className="slots">
+            <div className={`slots${live ? '' : ' tilted'}`}>
               {order.map((s) => (
                 <Photo
                   key={s.key}
@@ -311,6 +376,7 @@ export default function Round({ id }) {
                   uploading={uploading}
                   onUpload={(file) => upload(s, file)}
                   onOpen={() => setViewing({ start: s.key === 'photo_a' ? 0 : 1, judging: false })}
+                  layoutId={s.url && s.url === thumbUrl ? `photo-${round.id}` : undefined}
                 />
               ))}
             </div>

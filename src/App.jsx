@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { supabase } from './supabase'
 import { DataProvider, useData } from './data'
 import { billDue, needsAttention, opponentOf } from './lib'
@@ -89,6 +89,13 @@ function Shell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const isTab = ['', 'stats', 'map', 'friends', 'add'].includes(page)
+  const reduce = useReducedMotion()
+  // New challenge grows out of the floating + button, Material's container transform.
+  const fromFab = 'circle(28px at calc(100% - 44px) calc(100% - 124px))'
+  const enter =
+    page === 'new' && !reduce
+      ? { initial: { clipPath: fromFab }, animate: { clipPath: 'circle(1400px at calc(100% - 44px) calc(100% - 124px))' } }
+      : { initial: isTab ? { opacity: 0 } : { opacity: 0, x: 48 }, animate: { opacity: 1, x: 0 } }
   const activeTab = page === 'add' ? 'friends' : page
 
   const screen =
@@ -110,10 +117,10 @@ function Shell() {
         <motion.div
           key={`${page}/${id ?? ''}`}
           className="page"
-          initial={isTab ? { opacity: 0 } : { opacity: 0, x: 48 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={enter.initial}
+          animate={enter.animate}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+          transition={{ duration: page === 'new' ? 0.45 : 0.24, ease: [0.2, 0, 0, 1] }}
         >
           {screen}
         </motion.div>

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion, useMotionValue, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import confetti from 'canvas-confetti'
 import Avatar from './Avatar'
 import Icon from './Icon'
 import { useFocusTrap } from './focus'
+import { useMealColor } from './color'
 
 const SWIPE = 110 // px of vertical travel that counts as a pick or a dismiss
 const slide = {
@@ -13,8 +14,11 @@ const slide = {
   exit: (dir) => ({ x: dir * -320, opacity: 0 }),
 }
 
-function WinnerBurst({ winner, loser, onDone }) {
+function WinnerBurst({ winner, loser, photo, onDone }) {
+  // The win screen takes its colour from the winning meal, like Material You does from a wallpaper.
+  const palette = useMealColor(photo?.url)
   useEffect(() => {
+    navigator.vibrate?.([20, 40, 30])
     const timer = setTimeout(
       () =>
         confetti({
@@ -34,6 +38,7 @@ function WinnerBurst({ winner, loser, onDone }) {
   return (
     <motion.div
       className="burst"
+      style={palette && { background: palette.strong }}
       role="status"
       initial={{ clipPath: 'circle(0% at 50% 50%)' }}
       animate={{ clipPath: 'circle(150% at 50% 50%)' }}
@@ -87,6 +92,8 @@ export default function Viewer({ round, people, me, start, onPick, onClose }) {
   const [saving, setSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
   const [gone, setGone] = useState(false)
+  const [revealing, setRevealing] = useState(null)
+  const reduceMotion = useReducedMotion()
   const owner = (p) => (p?.player === me ? 'Your meal' : `${people[p?.player]?.name ?? 'Player'}'s meal`)
   const root = useRef()
   useFocusTrap(root, true)
@@ -112,7 +119,14 @@ export default function Viewer({ round, people, me, start, onPick, onClose }) {
     const timeout = new Promise((resolve) => setTimeout(() => resolve('failed'), 10000))
     const result = await Promise.race([onPick(photo.result), timeout])
     setSaving(false)
-    if (result === 'ok') setWinner(photo)
+    if (result === 'ok') {
+      // A one-second reveal: both meals side by side, the loser falls back, then the win screen.
+      if (reduceMotion || photos.length < 2) setWinner(photo)
+      else {
+        setRevealing(photo)
+        setTimeout(() => setWinner(photo), 1100)
+      }
+    }
     // A verdict is already on record (a slow earlier save landed), so show the match instead of picking again.
     else if (result === 'decided') onClose()
     else if (result === 'gone') setGone(true)
@@ -166,7 +180,7 @@ export default function Viewer({ round, people, me, start, onPick, onClose }) {
     >
       <motion.div className="viewer-bg" style={{ opacity: backdrop }} />
       <AnimatePresence initial={false} custom={dir}>
-        {!winner && (
+        {!winner && !revealing && (
           <motion.div
             key={index}
             className="viewer-frame"
@@ -199,7 +213,28 @@ export default function Viewer({ round, people, me, start, onPick, onClose }) {
         )}
       </AnimatePresence>
 
-      {!winner && (
+      <AnimatePresence>
+        {revealing && !winner && (
+          <motion.div className="reveal" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            {photos.map((p) => (
+              <motion.img
+                key={p.result}
+                className="reveal-photo"
+                src={p.url}
+                alt=""
+                animate={
+                  // By side, not object: a refresh after the save rebuilds `photos`.
+                  p.result === revealing.result
+                    ? { scale: 1.06, transition: { delay: 0.35, type: 'spring', stiffness: 260, damping: 18 } }
+                    : { scale: 0.86, opacity: 0.45, filter: 'grayscale(1)', transition: { delay: 0.35, duration: 0.5 } }
+                }
+              />
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {!winner && !revealing && (
         <>
           {(!judging || seenAll) && index > 0 && (
             <button className="viewer-edge prev" onClick={() => turn(index - 1)} aria-label="Previous photo">
@@ -352,7 +387,7 @@ export default function Viewer({ round, people, me, start, onPick, onClose }) {
       </AnimatePresence>
 
       <AnimatePresence>
-        {winner && <WinnerBurst winner={people[winner.player]} loser={people[winner.other]} onDone={onClose} />}
+        {winner && <WinnerBurst winner={people[winner.player]} loser={people[winner.other]} photo={winner} onDone={onClose} />}
       </AnimatePresence>
     </motion.div>,
     document.body,

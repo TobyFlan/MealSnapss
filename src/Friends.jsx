@@ -4,6 +4,7 @@ import { supabase } from './supabase'
 import { useData } from './data'
 import { friendly, recordText, shrink, tally, userError } from './lib'
 import Avatar from './Avatar'
+import { colorOf, playerColors } from './color'
 import Icon from './Icon'
 
 async function addFriend(code) {
@@ -80,6 +81,13 @@ export default function Friends({ invite }) {
     setUploadingPhoto(false)
   }
 
+  async function saveColor(color) {
+    setProfileError()
+    const { error } = await supabase.from('profiles').update({ color }).eq('id', me)
+    if (error) setProfileError(friendly(error, 'save your colour'))
+    else refresh()
+  }
+
   async function saveName(e) {
     e.preventDefault()
     const { error } = await supabase.from('profiles').update({ name: name.trim() }).eq('id', me)
@@ -134,6 +142,22 @@ export default function Friends({ invite }) {
             </AnimatePresence>
           </form>
           </div>
+          <fieldset className="colors">
+            <legend>Your colour</legend>
+            {Object.entries(playerColors).map(([key, hex]) => (
+              <label key={key} className="color-swatch" style={{ background: hex }}>
+                <input
+                  type="radio"
+                  name="color"
+                  value={key}
+                  checked={colorOf(self) === hex}
+                  onChange={() => saveColor(key)}
+                  aria-label={key}
+                />
+                {colorOf(self) === hex && <Icon name="check" size={16} />}
+              </label>
+            ))}
+          </fieldset>
           {profileError && (
             <p className="error" role="alert">
               {profileError}

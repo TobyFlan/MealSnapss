@@ -11,7 +11,7 @@ web
 - Frontend: React (the owner's most comfortable stack).
 - Delivery: Android as an installable APK; iPhone as a home-screen web app (PWA), because paying for an Apple developer account is ruled out. One web codebase serves both. The APK is made with PWABuilder from the deployed site.
 - Backend: Supabase (auth, Postgres, storage) called directly from the app, plus one Edge Function that calls Google Places so the Google key stays off the phone.
-- Maps: Leaflet with OpenStreetMap in the app, plus a link that opens Google Maps (no API key).
+- Maps: Google Maps in the app (browser key restricted to the site), plus a link that opens Google Maps. Usage is capped by daily quotas so it stays inside Google's free allowance.
 
 ## Users
 
@@ -38,7 +38,7 @@ A scorekeeper for one game: two friends' meal photos, judged by someone else. Fo
 Confirmed:
 - Accounts with a name and profile picture, and friends added by code or invite link.
 - A match starts as a challenge: the challenger picks a friend and picks the restaurant from a Google Places search (or types its name if it isn't found), and the friend accepts before photos can be added.
-- Each match stores the restaurant's Google place ID, so "Google Maps" opens that exact restaurant. Google's terms don't allow showing its place data on a non-Google map, so the in-app map pins the phone's own location instead.
+- Each match stores the restaurant's Google place ID, so "Google Maps" opens that exact restaurant. The in-app map is Google Maps, so pins sit on the restaurant itself (looked up each time the map opens, since Google's terms don't allow storing it); matches without a place ID use the phone's location.
 - Judging uses a full-screen photo viewer with no names on screen. The judge swipes between the photos and swipes up on the winner.
 - Either player can undo a verdict after confirming. Undoing clears any bill on that match and shows both players who did it, so the record can't silently change.
 - Either player can delete a match, live or finished. It disappears for both, along with its photos and bill.

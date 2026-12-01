@@ -2,10 +2,10 @@
 name: MealSnapss
 description: Score tracker for two friends whose restaurant meal photos are judged by someone else.
 colors:
-  background: "#f0f4f9"
+  background: "#f7f3ee"
   surface: "#ffffff"
-  surface-low: "#f8fafd"
-  surface-high: "#e9eef6"
+  surface-low: "#fbf8f4"
+  surface-high: "#efe9e2"
   on-surface: "#1f1f1f"
   on-surface-variant: "#444746"
   outline: "#747775"
@@ -28,14 +28,14 @@ colors:
   viewer-black: "#000000"
 typography:
   display:
-    fontFamily: "Google Sans Flex, Google Sans, Roboto, system-ui, sans-serif"
+    fontFamily: "Google Sans Flex Rounded, Google Sans Flex, Google Sans, Roboto, system-ui, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 400
+    fontWeight: 650
     lineHeight: 1.2
   headline:
-    fontFamily: "Google Sans Flex, Google Sans, Roboto, system-ui, sans-serif"
+    fontFamily: "Google Sans Flex Rounded, Google Sans Flex, Google Sans, Roboto, system-ui, sans-serif"
     fontSize: "2rem"
-    fontWeight: 400
+    fontWeight: 650
     lineHeight: 1.2
   headline-small:
     fontFamily: "Google Sans Flex, Google Sans, Roboto, system-ui, sans-serif"
@@ -212,14 +212,14 @@ components:
 
 **Creative North Star: "Google Material 3, light"**
 
-MealSnapss follows Google's Material 3 conventions in a light theme only, so it looks and behaves like Gmail, Google Photos and Google Maps. The background is a cool grey (#f0f4f9). Content sits in white containers with 24px corners and no shadow. Every piece of text is set in Google Sans Flex, self-hosted, at regular (400) and medium (500) weights. There are no decorative shapes or illustrations. The meal photos are the only imagery.
+MealSnapss follows Google's Material 3 conventions in a light theme only, so it looks and behaves like Gmail, Google Photos and Google Maps. The background is a warm off-white (#f7f3ee), like a tablecloth, which moves it slightly away from a stock Google settings screen. Content sits in white containers with 24px corners and no shadow. Body text is set in Google Sans Flex, self-hosted, at regular (400) and medium (500) weights. Page titles, the verdict and the win screen use a rounder, slightly wider cut of the same font at 650. There are no decorative shapes or illustrations. The meal photos are the only imagery.
 
 Colour has fixed meanings. Google Blue is the primary colour and also stands for a win or for being ahead. Material Error Red stands for a loss or for being behind. Neutral greys stand for a tie. Containers in each colour family (light blue, light red, light grey) carry the same meanings at lower emphasis in status chips and on the verdict card.
 
 The app is phone-first. The content column is at most 560px wide with 16px side margins. List items are 80px tall, text fields are 56px and buttons are 48px. A Material navigation bar sits at the bottom above the phone's own navigation, with a floating action button above it on the right. The judging viewer is a black full-screen view, so the photo is the only thing on screen.
 
 **Key Characteristics:**
-- Cool Grey Background (#f0f4f9) with white containers (24px corners) and no shadows on resting content.
+- Warm Background (#f7f3ee) with white containers (24px corners) and no shadows on resting content.
 - Google Blue for wins and "ahead", Error Red for losses and "behind", neutral greys for ties.
 - Google Sans Flex only, at weights 400 and 500.
 - Material corner sizes: 24px containers, 28px sheets and dialogs, 16px tiles and FAB, 12px fields and thumbnails, 8px chips and status pills, full pills for buttons.
@@ -244,7 +244,7 @@ The palette is Google's Material 3 baseline light theme, with the primary and er
 - **Green** (#146c2e), **Light Green Container** (#c4eed0) with **Dark Green Text** (#072711): the "Live" status pill and success messages.
 
 ### Neutral
-- **Cool Grey Background** (#f0f4f9): the page background behind every screen and the map.
+- **Warm Background** (#f7f3ee): the page background behind every screen and the map.
 - **White** (#ffffff): containers, list items, stat tiles, text fields, the judge card and photo labels.
 - **Pale Grey Surface** (#f8fafd): the navigation bar, the bottom sheet, the profile name field and the location card.
 - **Light Grey Surface** (#e9eef6): dividers between list items, the "Tie" and "Waiting" pills, the tie verdict card, tie dots, empty bar tracks and the friend-code box.
@@ -256,7 +256,10 @@ The palette is Google's Material 3 baseline light theme, with the primary and er
 - **Black** (#000000): the full-screen photo viewer.
 
 ### Avatar colours
-A person without a profile photo gets their initial in white on one of six fixed colours, chosen from their id in the same way as a Google account: #0b57d0, #b3261e, #146c2e, #7c4dbe, #00639b, #8c4a00. These colours identify a person and carry no result meaning.
+Each player picks one of six colours on Friends: purple #6f43c0, teal #006a6a, amber #8a4b00, magenta #a0306b, olive #556200, slate #4f5b66. Until they pick, one is chosen from their id. It fills the circle behind their initial and rings their avatar everywhere, photo or not. None of the six is Google Blue or Error Red, so a person's colour never reads as a result, and white initials stay above 6:1 on all of them.
+
+### Finished matches
+A finished match's two photos sit 1° off-straight in opposite directions, like prints on a table, and straighten when touched; live matches stay straight so judging looks neutral. A paid bill shows as a white receipt strip with a zig-zag bottom edge inside the verdict card, the payer on the left and the amount on the right.
 
 ### Named Rules
 **The Result Colour Rule.** Google Blue means a win or being ahead. Error Red means a loss or being behind. Neutral greys mean a tie. This holds in status pills, verdict cards, stat values, the form strip, bars, chart lines and map markers.
@@ -265,17 +268,21 @@ A person without a profile photo gets their initial in white on one of six fixed
 
 **The Status Colour Rule.** An incoming challenge ("Challenged") uses the Amber Container. A live match uses the Light Green Container. A bill that the player still owes uses filled Error Red with white text, which makes it the strongest status in the list.
 
+### Meal colour
+
+A finished match tints the page background, and the win screen takes its colour, from the winning photo's main hue (`src/color.js`). Lightness is fixed per role (tint 96%, strong 28% at 65% saturation), so white text on the win screen stays above 4.5:1 for every hue. Win blue and loss red still carry the result; the meal colour never replaces them.
+
 ## Typography
 
-**Display Font:** Google Sans Flex (with Google Sans, Roboto, system-ui, sans-serif)
+**Display Font:** Google Sans Flex Rounded, a self-hosted cut of Google Sans Flex with roundness 100, width 106 and optical size 32 fixed (47 KB)
 **Body Font:** Google Sans Flex
 **Chinese text:** the self-hosted files cover Latin only, so Traditional Chinese text uses the device's system font.
 
 **Character:** One family at two weights. Headings are regular weight and larger; labels, buttons and emphasised names are medium weight at body size or smaller.
 
 ### Hierarchy
-- **Display** (400, 2.25rem, 1.2): the sign-in wordmark and the winner announcement.
-- **Headline** (400, 2rem, 1.2): the page title at the top of each tab screen. The verdict heading uses 1.5rem at the same weight.
+- **Display** (650 rounded, 2.25rem, 1.2): the sign-in wordmark and the winner announcement.
+- **Headline** (650 rounded, 2rem, 1.2): the page title at the top of each screen. The verdict heading uses 1.5rem at the same weight.
 - **Headline Small** (400, 1.5rem, 1.2): bottom sheet and judge card headings.
 - **Title Large** (400, 1.375rem, 1.2): the single-line title in a detail screen's top bar (truncated with an ellipsis), empty-state headings, the invite card heading and the map header.
 - **Title** (500, 1rem, 1.2): headings inside cards. The chart readout value uses 1.125rem.
@@ -382,7 +389,7 @@ An incoming challenge shows the challenger's avatar, "Sam challenged you" and th
 - **Do** use Google Blue (#0b57d0) for wins and being ahead, Error Red (#b3261e) for losses and being behind, and neutral greys for ties, everywhere results are shown.
 - **Do** colour each part of a chart line and its area by the side of zero it is on.
 - **Do** use the Amber Container for an incoming challenge and filled Error Red for "Bill due".
-- **Do** put content in white containers with 24px corners on the Cool Grey Background (#f0f4f9), without shadows.
+- **Do** put content in white containers with 24px corners on the Warm Background (#f7f3ee), without shadows.
 - **Do** use the Material corner sizes: 24px containers, 28px sheets and dialogs, 16px tiles and FAB, 12px fields and thumbnails, 8px chips and status pills, full pills for buttons.
 - **Do** keep one filled primary button per view and make other actions tonal, outlined or text.
 - **Do** use the on-surface 12% background and 38% text for every disabled button.

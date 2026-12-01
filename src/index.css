@@ -12,14 +12,29 @@
   src: url("/fonts/google-sans-flex-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+/* Headings only: the same family with the roundness and width axes fixed (ROND 100, wdth 106, opsz 32). */
+@font-face {
+  font-family: "Google Sans Flex Rounded";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/google-sans-flex-rounded-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Google Sans Flex Rounded";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/google-sans-flex-rounded-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
-/* Material 3 light roles */
+/* Material 3 light roles, on warm neutrals (a tablecloth, not a settings screen) */
 :root {
   color-scheme: light;
-  --background: #f0f4f9;
+  --background: #f7f3ee;
   --surface: #ffffff;
-  --surface-low: #f8fafd;
-  --surface-high: #e9eef6;
+  --surface-low: #fbf8f4;
+  --surface-high: #efe9e2;
   --on-surface: #1f1f1f;
   --on-surface-variant: #444746;
   --outline: #747775;
@@ -40,6 +55,7 @@
   --on-success-container: #072711;
   --inverse-surface: #303030;
   --font: "Google Sans Flex", "Google Sans", Roboto, system-ui, sans-serif;
+  --font-display: "Google Sans Flex Rounded", var(--font);
   --gutter: 16px;
   --r-container: 24px;
   --r-field: 12px;
@@ -173,6 +189,15 @@ li {
 
 .page-head h1 {
   font-size: 2rem;
+}
+
+h1,
+.verdict h2,
+.burst h2,
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .bar {
@@ -401,6 +426,8 @@ input[type="file"] {
 }
 
 .avatar {
+  outline: 2px solid var(--ring, transparent);
+  outline-offset: 1px;
   display: grid;
   flex: none;
   place-items: center;
@@ -644,8 +671,75 @@ input[type="file"] {
 }
 
 .row-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   font-size: 0.75rem;
   color: var(--on-surface-variant);
+}
+
+.row-amount .icon {
+  color: var(--success);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--success);
+  vertical-align: 1px;
+  animation: live-pulse 1.6s var(--ease) infinite;
+}
+
+/* Rows rise in, one after another, when the list opens. */
+.row-wrap {
+  animation: row-in 0.35s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.plates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.plates a {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+
+.plates img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.3s var(--ease);
+}
+
+.plates a:hover img {
+  scale: 1.04;
 }
 
 .pill {
@@ -836,6 +930,27 @@ input[type="file"] {
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.tiles.money {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tiles.money .tile {
+  container-type: inline-size;
+}
+
+.tiles.money .tile:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Shrinks with the tile so six-figure amounts still fit; the ellipsis is only a last resort. */
+.tiles.money .tile-value {
+  font-size: clamp(1rem, 15cqi, 1.5rem);
+}
+
+.tiles.money .tile:first-child .tile-value {
+  font-size: 2rem;
 }
 
 .tile-value.t-ahead {
@@ -1164,10 +1279,6 @@ input[type="file"] {
   color: var(--on-error-container);
 }
 
-.map .leaflet-interactive:focus-visible {
-  outline: 2px solid var(--primary);
-}
-
 .divider {
   display: flex;
   align-items: center;
@@ -1423,6 +1534,22 @@ input[type="file"] {
   font-weight: 400;
 }
 
+.verdict-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settled {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+}
+
 .verdict-record {
   margin-top: 8px;
   font-size: 0.875rem;
@@ -1446,6 +1573,84 @@ input[type="file"] {
 .slots {
   display: grid;
   gap: 8px;
+}
+
+/* A finished match's photos sit slightly off-straight, like prints dropped on the table. */
+.slots.tilted {
+  gap: 14px;
+}
+
+.slots.tilted .slot {
+  rotate: -1deg;
+  transition: rotate 0.3s var(--ease);
+}
+
+.slots.tilted .slot:nth-child(2) {
+  rotate: 1.2deg;
+}
+
+.slots.tilted .slot:is(:hover, :active, :focus-within) {
+  rotate: 0deg;
+}
+
+/* The paid bill as a torn-off receipt strip. */
+.receipt {
+  margin: 8px 0 4px;
+  padding: 10px 14px 16px;
+  border-radius: 8px 8px 0 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+}
+
+.receipt strong {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+}
+
+.colors legend {
+  width: 100%;
+  margin-bottom: 8px;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.color-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+}
+
+.color-swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.color-swatch:has(input:checked) {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--on-surface-variant);
+}
+
+.color-swatch:has(input:focus-visible) {
+  outline: 2px solid var(--on-surface);
+  outline-offset: 2px;
 }
 
 .slot {
@@ -1726,6 +1931,23 @@ input[type="file"] {
   pointer-events: none;
 }
 
+.reveal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.reveal-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
 .burst {
   position: absolute;
   inset: 0;
@@ -1881,10 +2103,6 @@ input[type="file"] {
   font-size: 1.375rem;
 }
 
-.map .leaflet-top {
-  top: calc(env(safe-area-inset-top) + 104px);
-}
-
 .map-status {
   position: absolute;
   z-index: 1000;
@@ -1900,16 +2118,6 @@ input[type="file"] {
   text-align: center;
 }
 
-.map .leaflet-container,
-.map.leaflet-container {
-  font: inherit;
-}
-
-.map .leaflet-popup-content-wrapper {
-  border-radius: 16px;
-  box-shadow: var(--elevation-3);
-}
-
 .popup {
   display: grid;
   gap: 2px;
@@ -1917,16 +2125,28 @@ input[type="file"] {
   font-size: 0.875rem;
 }
 
-.map .popup p {
+/* The phone's own position, drawn the way Google Maps does. */
+.you-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 18%, transparent), 0 1px 3px rgb(0 0 0 / 0.3);
+  translate: 0 50%;
+}
+
+.popup p {
   margin: 0;
   color: var(--on-surface-variant);
 }
 
-.map .popup a {
+.popup a {
   color: var(--primary);
 }
 
-.map .popup .popup-title {
+.popup .popup-title {
   color: var(--on-surface);
   font-size: 1rem;
   font-weight: 500;
@@ -1936,5 +2156,14 @@ input[type="file"] {
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 3s;
+  }
+
+  .live-dot,
+  .row-wrap {
+    animation: none;
+  }
+
+  .slots.tilted .slot {
+    rotate: none;
   }
 }

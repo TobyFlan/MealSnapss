@@ -48,3 +48,23 @@ export function tally(rounds, me, friend) {
 
 // rates are units of `currency` per 1 TWD.
 export const toTwd = (amount, currency, rates) => (rates[currency] ? Math.round(amount / rates[currency]) : null)
+
+// The current run of results against a friend, newest first, ignoring ties.
+// { who: 'me' | 'them', count } or null when there's no decided match yet.
+export function streak(rounds, me, friend) {
+  const results = timeline(rounds, me, friend)
+    .filter((p) => p.won !== null)
+    .map((p) => p.won)
+    .reverse()
+  if (!results.length) return null
+  let count = 0
+  while (count < results.length && results[count] === results[0]) count++
+  return { who: results[0] ? 'me' : 'them', count }
+}
+
+// The largest converted bill in the filtered history.
+export function biggestBill(rounds, me, friend) {
+  return timeline(rounds, me, friend)
+    .filter((p) => p.bill !== null)
+    .reduce((top, p) => (!top || p.bill > top.bill ? p : top), null)
+}

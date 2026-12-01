@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { billDue, sides, tally, timeline, toTwd } from './score.js'
+import { biggestBill, billDue, sides, streak, tally, timeline, toTwd } from './score.js'
 
 let day = 0
 const round = (result, bill_twd, player_a = 'me', player_b = 'sam') => ({
@@ -58,4 +58,15 @@ test('a bill is due only from the loser of a decided match', () => {
   assert.equal(billDue({ ...round('b_won', null), bill_amount: 500 }, 'me'), false)
   assert.equal(billDue(round('void', null), 'me'), false)
   assert.equal(billDue(round('pending', null), 'me'), false)
+})
+
+test('streak counts the latest run against a friend, skipping ties', () => {
+  // vs Sam, oldest first: I won, Sam won, tie, Sam won (unconverted bill)
+  assert.deepEqual(streak(rounds, 'me', 'sam'), { who: 'them', count: 2 })
+  assert.deepEqual(streak(rounds, 'me', 'ana'), { who: 'me', count: 1 })
+  assert.equal(streak(rounds, 'me', 'nobody'), null)
+})
+
+test('biggest bill ignores unconverted and tied bills', () => {
+  assert.equal(biggestBill(rounds, 'me').bill, 1000)
 })

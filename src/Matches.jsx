@@ -21,7 +21,7 @@ function thumbnail(r, me) {
 
 const REVEAL = 88 // px a row slides left to show its delete button
 
-function MatchRow({ round: r, onDelete }) {
+function MatchRow({ round: r, onDelete, order }) {
   const { me, people } = useData()
   const x = useMotionValue(0)
   // Hidden until the row moves, so its red never shows at the card's rounded edges.
@@ -31,7 +31,7 @@ function MatchRow({ round: r, onDelete }) {
   const thumb = thumbnail(r, me)
 
   return (
-    <motion.li className="row-wrap" layout exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }}>
+    <motion.li className="row-wrap" style={{ '--i': Math.min(order, 8) }} layout exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }}>
       {/* Swipe-only shortcut; keyboard and screen-reader users delete from the match screen. */}
       <motion.button className="row-delete" style={{ opacity: reveal }} onClick={onDelete} tabIndex={-1} aria-hidden="true">
         <Icon name="trash" />
@@ -54,7 +54,7 @@ function MatchRow({ round: r, onDelete }) {
         }}
       >
         {thumb ? (
-          <img className="row-thumb" src={thumb} alt="" />
+          <motion.img className="row-thumb" layoutId={`photo-${r.id}`} src={thumb} alt="" />
         ) : (
           <span className="row-thumb row-thumb-empty" aria-hidden="true">
             <Icon name="image" />
@@ -67,8 +67,16 @@ function MatchRow({ round: r, onDelete }) {
           </span>
         </span>
         <span className="row-end">
-          <span className={`pill pill-${label.toLowerCase().replace(' ', '-')}`}>{label}</span>
-          {r.bill_twd != null && r.result !== 'void' && <span className="row-amount num">{money(r.bill_twd)}</span>}
+          <span className={`pill pill-${label.toLowerCase().replace(' ', '-')}`}>
+            {label === 'Live' && <span className="live-dot" aria-hidden="true" />}
+            {label}
+          </span>
+          {r.bill_twd != null && r.result !== 'void' && (
+            <span className="row-amount num" aria-label={`Settled, ${money(r.bill_twd)}`}>
+              <Icon name="check" size={12} />
+              {money(r.bill_twd)}
+            </span>
+          )}
         </span>
       </motion.a>
     </motion.li>
@@ -130,8 +138,8 @@ export default function Matches() {
           <h2 className="label">Now</h2>
           <ul className="rows">
             <AnimatePresence initial={false}>
-              {now.map((r) => (
-                <MatchRow key={r.id} round={r} onDelete={() => setDeleting(r)} />
+              {now.map((r, i) => (
+                <MatchRow key={r.id} round={r} order={i} onDelete={() => setDeleting(r)} />
               ))}
             </AnimatePresence>
           </ul>
@@ -143,8 +151,8 @@ export default function Matches() {
           <h2 className="label">{name}</h2>
           <ul className="rows">
             <AnimatePresence initial={false}>
-              {list.map((r) => (
-                <MatchRow key={r.id} round={r} onDelete={() => setDeleting(r)} />
+              {list.map((r, i) => (
+                <MatchRow key={r.id} round={r} order={i} onDelete={() => setDeleting(r)} />
               ))}
             </AnimatePresence>
           </ul>

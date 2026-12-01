@@ -1,11 +1,25 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react'
 import { useData } from './data'
-import { money, opponentOf, tally, timeline } from './lib'
+import { biggestBill, money, opponentOf, sides, streak, tally, timeline } from './lib'
 import Avatar from './Avatar'
 import RunningChart from './Chart'
 
 const signed = (n, fmt = String) => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : fmt(0))
+
+const counted = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? String(n)
+
+// Numbers count up from zero when a tile appears; reduced motion shows the final value straight away.
+function CountUp({ value, format = String }) {
+  const reduce = useReducedMotion()
+  const [shown, setShown] = useState(reduce ? value : 0)
+  useEffect(() => {
+    if (reduce) return setShown(value)
+    const controls = animate(0, value, { duration: 0.6, ease: [0.2, 0, 0, 1], onUpdate: (v) => setShown(Math.round(v)) })
+    return () => controls.stop()
+  }, [value, reduce])
+  return format(shown)
+}
 
 function Tile({ tone, value, label }) {
   return (
@@ -18,16 +32,46 @@ function Tile({ tone, value, label }) {
 
 function Wins({ rounds, me, friend, rivals, people }) {
   const t = tally(rounds, me, friend)
+  const run = friend ? streak(rounds, me, friend) : null
+  // Your winning photos, newest first.
+  const plates = timeline(rounds, me, friend)
+    .filter((p) => p.won && sides(p.round, me)[0].url)
+    .map((p) => p.round)
+    .reverse()
+    .slice(0, 9)
   const points = timeline(rounds, me, friend).filter((p) => p.won !== null)
   const recent = timeline(rounds, me, friend).slice(-12)
 
   return (
     <>
       <div className="tiles">
-        <Tile tone="t-ahead" value={t.wins} label={t.wins === 1 ? 'Win' : 'Wins'} />
-        <Tile tone="t-behind" value={t.losses} label={t.losses === 1 ? 'Loss' : 'Losses'} />
-        <Tile value={t.ties} label={t.ties === 1 ? 'Tie' : 'Ties'} />
+        <Tile tone="t-ahead" value={<CountUp value={t.wins} />} label={t.wins === 1 ? 'Win' : 'Wins'} />
+        <Tile tone="t-behind" value={<CountUp value={t.losses} />} label={t.losses === 1 ? 'Loss' : 'Losses'} />
+        <Tile value={<CountUp value={t.ties} />} label={t.ties === 1 ? 'Tie' : 'Ties'} />
       </div>
+
+      {friend && run?.count >= 2 && (
+        <p className="muted">
+          {run.who === 'me'
+            ? `You've won the last ${counted(run.count)} against ${people[friend]?.name ?? 'them'}.`
+            : `${people[friend]?.name ?? 'They'} has won the last ${counted(run.count)}.`}
+        </p>
+      )}
+
+      {plates.length > 0 && (
+        <section className="card">
+          <h2>Your best-looking plates</h2>
+          <ul className="plates">
+            {plates.map((r) => (
+              <li key={r.id}>
+                <a href={`#/round/${r.id}`} aria-label={`${r.restaurant}, your winning meal`}>
+                  <img src={sides(r, me)[0].url} alt="" loading="lazy" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="card">
         <h2>Lead over time</h2>
@@ -94,6 +138,7 @@ function Money({ rounds, me, friend, rivals, people }) {
   const points = timeline(rounds, me, friend).filter((p) => p.bill !== null)
   // Bills saved while the exchange-rate service was down are converted on a later refresh.
   const waiting = timeline(rounds, me, friend).filter((p) => p.won !== null && p.round.bill_amount != null && p.bill === null).length
+  const top = biggestBill(rounds, me, friend)
   const nets = rivals.map((f) => {
     const r = tally(rounds, me, f)
     return [f, r.theirPaid - r.myPaid]
@@ -102,15 +147,23 @@ function Money({ rounds, me, friend, rivals, people }) {
 
   return (
     <>
-      <div className="tiles">
-        <Tile value={money(t.myPaid)} label="You paid" />
-        <Tile value={money(t.theirPaid)} label={friend ? `${people[friend]?.name} paid` : 'Friends paid'} />
+      {/* Money needs more room than counts: the balance gets a full row, the two totals share the next. */}
+      <div className="tiles money">
         <Tile
           tone={net > 0 ? 't-ahead' : net < 0 ? 't-behind' : undefined}
           value={net === 0 ? money(0) : signed(net, money)}
           label={net > 0 ? 'Ahead' : net < 0 ? 'Behind' : 'Even'}
         />
+        <Tile value={<CountUp value={t.myPaid} format={money} />} label="You paid" />
+        <Tile value={<CountUp value={t.theirPaid} format={money} />} label={friend ? `${people[friend]?.name} paid` : 'Friends paid'} />
       </div>
+
+      {top && (
+        <p className="muted num">
+          Biggest bill so far: {money(top.bill)} at {top.round.restaurant}, paid by{' '}
+          {top.won ? (people[opponentOf(top.round, me)]?.name ?? 'your friend') : 'you'}.
+        </p>
+      )}
 
       {waiting > 0 && (
         <p className="muted">
