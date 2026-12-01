@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.mealsnapss.twa",
+        "sha256_cert_fingerprints": ["29:F4:10:D8:03:EB:33:26:D9:28:79:72:BE:84:22:93:48:AF:20:DF:CE:0B:0E:31:20:8D:FF:BE:AA:3A:EF:E0"]
+      }
+    }]
